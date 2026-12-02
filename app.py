@@ -10,8 +10,7 @@ st.set_page_config(
 )
 
 # Load trained model
-model = joblib.load("models/student_performance_model.pkl")
-
+model = joblib.load("models/student_performance_model (2).pkl")
 # Title
 st.title("🎓 Smart Student Performance Predictor")
 st.write("Predict student performance and receive personalised academic suggestions.")
