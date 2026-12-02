@@ -1,21 +1,27 @@
 # 🎓 Student Performance Prediction
 
-A machine learning project that predicts a student's final academic grade using demographic, family, school, lifestyle, attendance, and previous academic performance data.
+A Machine Learning project that predicts a student's final academic grade using demographic, family, school, lifestyle, attendance, and previous academic performance data.
+
+## 🌐 Live Demo
+
+🚀 **Try the deployed application here:**
+
+[Student Performance Prediction – Live Application](https://student-performance-prediction-9fhmxmdmcyhpht45fr4xvs.streamlit.app/)
 
 ## 📌 Project Overview
 
-This project uses real-world student data to build a machine learning model capable of predicting a student's final grade (G3).
+This project uses real-world student data to build a Machine Learning model capable of predicting a student's final grade (G3).
 
 The project includes:
 
 - Exploratory Data Analysis (EDA)
 - Data preprocessing
 - Categorical feature encoding
-- Multiple machine learning models
+- Multiple Machine Learning models
 - Model evaluation
 - Cross-validation
 - Model saving using Joblib
-- A Streamlit web application for interactive predictions
+- An interactive Streamlit web application for predictions
 
 ## 📊 Dataset
 
@@ -27,13 +33,12 @@ For this project, the Mathematics dataset (`student-mat.csv`) is used.
 
 - **Records:** 395 students
 - **Features:** 32 input features
-- **Target:** G3 (final grade)
-- **Grade range:** 0–20
+- **Target:** G3 (Final Grade)
+- **Grade Range:** 0–20
 
-Dataset source:
+**Dataset Source:**
 
-UCI Machine Learning Repository  
-https://doi.org/10.24432/C5TG7T
+[UCI Machine Learning Repository](https://doi.org/10.24432/C5TG7T)
 
 ## 🧠 Machine Learning Models
 
@@ -76,9 +81,9 @@ The model uses information such as:
 
 ## 🌐 Streamlit Application
 
-The project includes an interactive web application built with Streamlit.
+The project includes an interactive web application built using Streamlit.
 
-Users can enter student information through the web interface and receive a predicted final grade.
+Users can enter student information through the web interface and receive a predicted final academic grade.
 
 The application also provides a simple performance category:
 
@@ -107,55 +112,76 @@ student-performance-prediction/
 ├── app.py
 ├── README.md
 ├── requirements.txt
-└── venv/
+└── .gitignore
+```
 
-⚙️ Technologies Used
--Python
--Pandas
--NumPy
--Matplotlib
--Seaborn
--Scikit-learn
--Joblib
--Streamlit
--Jupyter Notebook
+## ⚙️ Technologies Used
 
-▶️ How to Run
-1. Clone the repository
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- Joblib
+- Streamlit
+- Jupyter Notebook
 
-  git clone YOUR_GITHUB_REPOSITORY_URL
-  cd student-performance-prediction
+## ▶️ How to Run Locally
 
-2. Create and activate a virtual environment
+### 1. Clone the repository
 
-  python -m venv venv
+```bash
+git clone https://github.com/kadeejashiba231-lgtm/student-performance-prediction.git
+```
 
-Windows:
+### 2. Navigate to the project folder
 
+```bash
+cd student-performance-prediction
+```
+
+### 3. Create a virtual environment
+
+```bash
+python -m venv venv
+```
+
+### 4. Activate the virtual environment
+
+**Windows:**
+
+```bash
 venv\Scripts\activate
+```
 
-3. Install dependencies
-  pip install -r requirements.txt
+### 5. Install dependencies
 
-4. Run the Streamlit application
+```bash
+pip install -r requirements.txt
+```
 
-  python -m streamlit run app.py
+### 6. Run the Streamlit application
+
+```bash
+python -m streamlit run app.py
+```
 
 The application will open in your browser.
 
-📈 Future Improvements
+## 📈 Future Improvements
 
 Possible improvements include:
 
--Adding more datasets
--Trying additional regression algorithms
--Hyperparameter tuning
--Feature importance visualization
--Prediction confidence/range
--Improved user interface
--Deploying the application online
+- Adding more datasets
+- Trying additional regression algorithms
+- Hyperparameter tuning
+- Feature importance visualization
+- Prediction confidence/range
+- Further improvements to the user interface
 
-👩‍💻 Author
-Kadeeja Shiba
+## 👩‍💻 Author
 
-Developed as a machine learning project demonstrating data analysis, model development, evaluation, and deployment using Streamlit.
+**Kadeeja Shiba**
+
+Developed as a Machine Learning project demonstrating data analysis, model development, evaluation, and deployment using Streamlit.
