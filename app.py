@@ -1,277 +1,147 @@
-import os
-import joblib
-import pandas as pd
 import streamlit as st
-
-# Find the project folder
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-
-# Find the saved model
-model_path = os.path.join(
-    BASE_DIR,
-    "models",
-    "student_performance_model.pkl"
-)
-
-# Load the trained model
-model = joblib.load(model_path)
+import pandas as pd
+import joblib
 
 # Page settings
 st.set_page_config(
-    page_title="Student Performance Predictor",
-    page_icon="🎓"
+    page_title="Smart Student Performance Predictor",
+    page_icon="🎓",
+    layout="centered"
 )
+
+# Load trained model
+model = joblib.load("models/student_performance_model.pkl")
 
 # Title
-st.title("🎓 Student Performance Prediction")
+st.title("🎓 Smart Student Performance Predictor")
+st.write("Predict student performance and receive personalised academic suggestions.")
 
-st.write(
-    "Enter student information to predict the final grade."
+st.info(
+    "Enter the student's academic details to estimate their final grade out of 20."
 )
 
+# Input fields
+st.subheader("Student Academic Details")
 
-# Student Information
-st.header("👤 Student Information")
+g1 = st.slider("First Period Grade (G1)", 0, 20, 10)
+g2 = st.slider("Second Period Grade (G2)", 0, 20, 10)
 
-col1, col2, col3 = st.columns(3)
+studytime = st.selectbox(
+    "Weekly Study Time",
+    [1, 2, 3, 4],
+    format_func=lambda x: {
+        1: "Less than 2 hours",
+        2: "2 to 5 hours",
+        3: "5 to 10 hours",
+        4: "More than 10 hours"
+    }[x]
+)
 
-with col1:
-    school = st.selectbox("School", ["GP", "MS"])
-    sex = st.selectbox("Sex", ["F", "M"])
-    age = st.slider("Age", 15, 22, 17)
+failures = st.number_input(
+    "Number of Past Class Failures",
+    min_value=0,
+    max_value=4,
+    value=0
+)
 
-with col2:
-    address = st.selectbox("Address", ["U", "R"])
-    famsize = st.selectbox("Family Size", ["GT3", "LE3"])
-    pstatus = st.selectbox(
-        "Parent Cohabitation Status",
-        ["A", "T"]
-    )
+absences = st.number_input(
+    "Number of School Absences",
+    min_value=0,
+    max_value=100,
+    value=0
+)
 
-with col3:
-    medu = st.slider("Mother's Education", 0, 4, 2)
-    fedu = st.slider("Father's Education", 0, 4, 2)
+schoolsup = st.selectbox(
+    "Extra School Support",
+    ["yes", "no"]
+)
 
+famsup = st.selectbox(
+    "Family Educational Support",
+    ["yes", "no"]
+)
 
-# Family and Education
-st.header("🏠 Family & Education")
+# Prediction
+if st.button("Predict Student Performance"):
 
-col1, col2, col3 = st.columns(3)
-
-with col1:
-    mjob = st.selectbox(
-        "Mother's Job",
-        ["teacher", "health", "services", "at_home", "other"]
-    )
-
-    fjob = st.selectbox(
-        "Father's Job",
-        ["teacher", "health", "services", "at_home", "other"]
-    )
-
-with col2:
-    reason = st.selectbox(
-        "Reason for Choosing School",
-        ["home", "reputation", "course", "other"]
-    )
-
-    guardian = st.selectbox(
-        "Guardian",
-        ["mother", "father", "other"]
-    )
-
-with col3:
-    traveltime = st.slider(
-        "Travel Time",
-        1, 4, 2
-    )
-
-    studytime = st.slider(
-        "Weekly Study Time",
-        1, 4, 2
-    )
-
-# School Support and Activities
-st.header("📚 School Support & Activities")
-
-col1, col2, col3 = st.columns(3)
-
-with col1:
-    schoolsup = st.selectbox(
-        "Extra Educational Support",
-        ["yes", "no"]
-    )
-
-    famsup = st.selectbox(
-        "Family Educational Support",
-        ["yes", "no"]
-    )
-
-with col2:
-    paid = st.selectbox(
-        "Extra Paid Classes",
-        ["yes", "no"]
-    )
-
-    activities = st.selectbox(
-        "Extra-Curricular Activities",
-        ["yes", "no"]
-    )
-
-with col3:
-    nursery = st.selectbox(
-        "Attended Nursery School",
-        ["yes", "no"]
-    )
-
-    higher = st.selectbox(
-        "Wants Higher Education",
-        ["yes", "no"]
-    )
-
-
-# Lifestyle and Personal Information
-st.header("🌐 Lifestyle & Personal Information")
-
-col1, col2, col3 = st.columns(3)
-
-with col1:
-    internet = st.selectbox(
-        "Internet Access at Home",
-        ["yes", "no"]
-    )
-
-    romantic = st.selectbox(
-        "In a Romantic Relationship",
-        ["yes", "no"]
-    )
-
-with col2:
-    famrel = st.slider(
-        "Family Relationship Quality",
-        1, 5, 4
-    )
-
-    freetime = st.slider(
-        "Free Time After School",
-        1, 5, 3
-    )
-
-with col3:
-    goout = st.slider(
-        "Going Out With Friends",
-        1, 5, 3
-    )
-
-    health = st.slider(
-        "Current Health",
-        1, 5, 3
-    )
-
-# Academic and Attendance Information
-st.header("🎯 Academic & Attendance")
-
-col1, col2, col3 = st.columns(3)
-
-with col1:
-    dalc = st.slider(
-        "Workday Alcohol Consumption",
-        1, 5, 1
-    )
-
-    walc = st.slider(
-        "Weekend Alcohol Consumption",
-        1, 5, 1
-    )
-
-with col2:
-    absences = st.number_input(
-        "Number of Absences",
-        min_value=0,
-        max_value=93,
-        value=6,
-        step=1
-    )
-
-    failures = st.slider(
-        "Number of Past Class Failures",
-        0, 3, 0
-    )
-
-with col3:
-    G1 = st.slider(
-        "First Period Grade (G1)",
-        0, 20, 10
-    )
-
-    G2 = st.slider(
-        "Second Period Grade (G2)",
-        0, 20, 10
-    )
-
-# Prediction Button
-st.divider()
-
-if st.button("🎯 Predict Final Grade", type="primary"):
-
-    student = pd.DataFrame([{
-        "school": school,
-        "sex": sex,
-        "age": age,
-        "address": address,
-        "famsize": famsize,
-        "Pstatus": pstatus,
-        "Medu": medu,
-        "Fedu": fedu,
-        "Mjob": mjob,
-        "Fjob": fjob,
-        "reason": reason,
-        "guardian": guardian,
-        "traveltime": traveltime,
+    student_data = pd.DataFrame([{
+        "G1": g1,
+        "G2": g2,
         "studytime": studytime,
         "failures": failures,
-        "schoolsup": schoolsup,
-        "famsup": famsup,
-        "paid": paid,
-        "activities": activities,
-        "nursery": nursery,
-        "higher": higher,
-        "internet": internet,
-        "romantic": romantic,
-        "famrel": famrel,
-        "freetime": freetime,
-        "goout": goout,
-        "Dalc": dalc,
-        "Walc": walc,
-        "health": health,
         "absences": absences,
-        "G1": G1,
-        "G2": G2
+        "schoolsup": schoolsup,
+        "famsup": famsup
     }])
 
-    prediction = model.predict(student)[0]
+    prediction = model.predict(student_data)[0]
 
-    st.subheader("🎓 Prediction Result")
+    # Keep predicted grade within 0–20
+    prediction = max(0, min(20, prediction))
+    prediction = round(prediction, 2)
 
-    st.metric(
-        label="Predicted Final Grade",
-        value=f"{prediction:.2f} / 20"
-    )
+    st.subheader("Prediction Result")
 
-    if prediction >= 16:
-        st.success("🌟 Excellent Performance")
-        st.write("The student is predicted to have a strong academic performance.")
+    st.metric("Predicted Final Grade", f"{prediction}/20")
 
-    elif prediction >= 12:
-        st.info("👍 Good Performance")
-        st.write("The student is predicted to have a good academic performance.")
-
-    elif prediction >= 10:
-        st.warning("📚 Average Performance")
-        st.write("The student may benefit from additional study and academic support.")
-
+    # Performance category
+    if prediction < 10:
+        category = "At Risk"
+        st.error("Performance Category: At Risk")
+    elif prediction < 15:
+        category = "Needs Improvement"
+        st.warning("Performance Category: Needs Improvement")
+    elif prediction < 18:
+        category = "Good"
+        st.success("Performance Category: Good")
     else:
-        st.error("⚠️ Needs Improvement")
-        st.write("The student may benefit from improving study habits, attendance, and academic performance.")
+        category = "Excellent"
+        st.success("Performance Category: Excellent")
 
-    
+    # Personalised recommendations
+    st.subheader("Personalised Academic Suggestions")
+
+    suggestions = []
+
+    if g1 < 10 or g2 < 10:
+        suggestions.append(
+            "Focus on improving subject understanding and revising previous lessons."
+        )
+
+    if studytime <= 2:
+        suggestions.append(
+            "Try following a regular study schedule and gradually increase study time."
+        )
+
+    if failures > 0:
+        suggestions.append(
+            "Give extra attention to subjects where you have faced difficulties."
+        )
+
+    if absences > 10:
+        suggestions.append(
+            "Improve class attendance to avoid missing important lessons."
+        )
+
+    if schoolsup == "no":
+        suggestions.append(
+            "Consider asking teachers for additional academic support."
+        )
+
+    if famsup == "no":
+        suggestions.append(
+            "Try discussing your learning goals with family members or a mentor."
+        )
+
+    if not suggestions:
+        suggestions.append(
+            "Continue your current study habits and maintain consistent performance."
+        )
+
+    for suggestion in suggestions:
+        st.write("•", suggestion)
+
+    st.caption(
+        "Note: This prediction is an estimate based on historical student data. "
+        "Actual results may vary."
+    )
